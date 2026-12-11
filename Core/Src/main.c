@@ -90,30 +90,30 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-uint32_t median3(uint32_t a, uint32_t b, uint32_t c)
+uint32_t median3(uint32_t first_distance_cm, uint32_t second_distance_cm, uint32_t third_distance_cm)
 {
-    if (a > b)
+    if (first_distance_cm > second_distance_cm)
     {
-        uint32_t temp = a;
-        a = b;
-        b = temp;
+        uint32_t temp = first_distance_cm;
+        first_distance_cm = second_distance_cm;
+        second_distance_cm = temp;
     }
 
-    if (b > c)
+    if (second_distance_cm > third_distance_cm)
     {
-        uint32_t temp = b;
-        b = c;
-        c = temp;
+        uint32_t temp = second_distance_cm;
+        second_distance_cm = third_distance_cm;
+        third_distance_cm = temp;
     }
 
-    if (a > b)
+    if (first_distance_cm > second_distance_cm)
     {
-        uint32_t temp = a;
-        a = b;
-        b = temp;
+        uint32_t temp = first_distance_cm;
+        first_distance_cm = second_distance_cm;
+        second_distance_cm = temp;
     }
 
-    return b;
+    return second_distance_cm;
 }
 /* USER CODE END 0 */
 
